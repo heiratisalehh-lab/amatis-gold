@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#155e75">
+<title>آزمون آنلاین علوم چهارم | سنگ‌ها</title>
+<style>
+:root{--ink:#183247;--muted:#607586;--primary:#0e7490;--primary2:#155e75;--bg:#f1f7fa;--card:#fff;--line:#dce8ee;--good:#16834a;--bad:#c0392b;--gold:#eab308}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#e7f4f8 0,#f6f9fb 340px);font-family:Tahoma,"Segoe UI",sans-serif;color:var(--ink);line-height:1.9}
+.container{width:min(920px,94%);margin:28px auto 50px}
+.hero{background:linear-gradient(135deg,#155e75,#0e7490 65%,#0891b2);color:white;padding:28px 26px;border-radius:22px;box-shadow:0 12px 30px #155e7525;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border:28px solid #ffffff16;border-radius:50%;left:-55px;top:-95px}
+.eyebrow{font-size:13px;opacity:.85;margin:0 0 5px}
+h1{font-size:clamp(23px,4vw,34px);margin:0 0 8px}
+.hero p{margin:0;opacity:.93}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.pill{background:#ffffff20;border:1px solid #ffffff35;padding:5px 12px;border-radius:30px;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 5px 18px #18324708}
+.student{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-weight:700;font-size:14px}
+input[type=text]{width:100%;margin-top:5px;border:1px solid #cbd9e1;border-radius:10px;padding:12px;font:inherit;outline:none}
+input[type=text]:focus{border-color:var(--primary);box-shadow:0 0 0 3px #0e749018}
+.progress-wrap{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.progress{height:9px;background:#e8eff3;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#0e7490,#22a6b8);transition:width .25s}
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.qhead{display:flex;align-items:flex-start;gap:11px}
+.num{flex:0 0 34px;height:34px;border-radius:11px;background:#e1f3f7;color:#0e7490;font-weight:bold;display:grid;place-items:center}
+.qtitle{font-weight:700;margin:2px 0 12px}
+.kind{font-size:11px;color:var(--muted);font-weight:400;margin-right:5px}
+.options{display:grid;gap:8px;margin-right:45px}
+.option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.15s;background:#fff}
+.option:hover{border-color:#76b9c8;background:#f7fcfd}
+.option:has(input:checked){border-color:var(--primary);background:#eff9fb}
+.option input{margin-top:7px;accent-color:var(--primary);transform:scale(1.12)}
+.option span{font-size:14px}
+.feedback{display:none;margin:9px 0 0 0;padding:9px 12px;border-radius:10px;font-size:13px}
+.feedback.show{display:block}
+.feedback.correct{background:#eaf7ef;color:#176b3b}
+.feedback.wrong{background:#fff0ee;color:#a52e24}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{border:0;border-radius:12px;padding:12px 20px;font:700 15px Tahoma;cursor:pointer}
+.primary{background:var(--primary);color:white;flex:1}
+.primary:hover{background:var(--primary2)}
+.secondary{background:#eaf1f5;color:#29495d}
+button:disabled{opacity:.55;cursor:not-allowed}
+.result{display:none;text-align:center}
+.score{font-size:42px;font-weight:800;color:var(--primary);line-height:1.4}
+.result h2{margin:4px 0}
+.result p{color:var(--muted);margin:4px 0}
+.result-badge{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:30px;background:#eaf7ef;color:#176b3b;font-weight:bold}
+.footer{text-align:center;color:#718391;font-size:12px;margin:18px 0}
+@media(max-width:600px){.container{width:94%;margin-top:14px}.hero{padding:22px 18px}.panel{padding:15px}.student{grid-template-columns:1fr}.options{margin-right:0}.q{padding:15px 0}.actions button{width:100%}}
+@media print{body{background:white}.hero{box-shadow:none}.actions,.student,.progress-wrap,.progress{display:none!important}.panel{box-shadow:none;break-inside:avoid}.result{display:block!important}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <p class="eyebrow">آموزش و پرورش • پایه چهارم دبستان</p>
+    <h1>آزمون آنلاین علوم تجربی</h1>
+    <p>درس: سنگ‌ها و کاربرد آن‌ها در زندگی</p>
+    <div class="meta"><span class="pill">۱۰ سؤال</span><span class="pill">چهارگزینه‌ای، درست و نادرست و چندپاسخی</span><span class="pill">نمره از ۲۰</span></div>
+  </header>
+
+  <section class="panel">
+    <div class="student">
+      <div><label for="studentName">نام و نام خانوادگی دانش‌آموز</label><input id="studentName" type="text" placeholder="نام خود را وارد کنید"></div>
+      <div><label for="className">کلاس</label><input id="className" type="text" placeholder="مثلاً چهارم الف"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="progress-wrap"><span>پیشرفت پاسخ‌گویی</span><strong id="progressText">۰ از ۱۰ سؤال</strong></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <form id="quizForm">
+      <div id="questions"></div>
+      <div class="actions">
+        <button class="primary" type="submit" id="submitBtn">ثبت پاسخ‌ها و مشاهده نتیجه</button>
+        <button class="secondary" type="button" id="resetBtn">شروع دوباره</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel result" id="result" aria-live="polite">
+    <div class="score" id="score">۰ از ۲۰</div>
+    <h2 id="resultTitle">نتیجه آزمون</h2>
+    <p id="resultInfo"></p>
+    <div class="result-badge" id="resultBadge"></div>
+    <p id="sendStatus" role="status" style="margin-top:14px;font-weight:700"></p>
+    <div class="actions"><button class="secondary" type="button" onclick="window.print()">چاپ نتیجه</button></div>
+  </section>
+  <div class="footer">موفق باشید 🌱 | آزمون علوم پایه چهارم</div>
+</div>
+
+<script>
+const questions = [
+ {type:"single",title:"سه نوع اصلی سنگ‌ها کدام‌اند؟",opts:["آذرین، رسوبی و دگرگونی","شنی، رسی و ماسه‌ای","سخت، نرم و شکننده","طبیعی، مصنوعی و فلزی"],correct:[0],why:["این سه گروه، انواع اصلی سنگ‌ها هستند.","این‌ها نام سه نوع اصلی سنگ نیستند.","این‌ها ویژگی‌های سنگ‌ها هستند، نه گروه‌های اصلی آن‌ها.","این دسته‌بندی، انواع اصلی سنگ‌ها را نشان نمی‌دهد."]},
+ {type:"single",title:"سنگ‌های رسوبی چگونه تشکیل می‌شوند؟",opts:["از سرد شدن مواد مذاب","از ته‌نشین شدن مواد و سخت شدن آن‌ها","از ذوب شدن فلزات","از یخ زدن آب در رودخانه"],correct:[1],why:["این فرایند مربوط به تشکیل سنگ‌های آذرین است.","رسوبات پس از ته‌نشینی و گذشت زمان به سنگ تبدیل می‌شوند.","ذوب فلزات فرایند تشکیل سنگ رسوبی نیست.","یخ زدن آب موجب تشکیل سنگ رسوبی نمی‌شود."]},
+ {type:"single",title:"رودخانه چه نقشی در تشکیل سنگ‌های رسوبی دارد؟",opts:["سنگ‌ها را ذوب می‌کند.","ذرات سنگ و شن را جابه‌جا می‌کند.","سنگ‌ها را به فلز تبدیل می‌کند.","سنگ‌ها را به مواد مذاب تبدیل می‌کند."],correct:[1],why:["آب رودخانه سنگ‌ها را ذوب نمی‌کند.","رودخانه ذرات سنگ و شن را حمل و جابه‌جا می‌کند.","رودخانه چنین تغییری ایجاد نمی‌کند.","تبدیل سنگ به مواد مذاب با این فرایند انجام نمی‌شود."]},
+ {type:"tf",title:"با گذشت زمان، فشار و سخت شدن لایه‌ها، رسوبات می‌توانند به سنگ رسوبی تبدیل شوند.",opts:["درست","نادرست"],correct:[0],why:["رسوبات با گذشت زمان و فشار سخت می‌شوند.","این عبارت درست است؛ رسوبات می‌توانند با گذشت زمان و فشار به سنگ تبدیل شوند."]},
+ {type:"single",title:"سنگ‌های آذرین از چه چیزی به وجود می‌آیند؟",opts:["از سرد و سخت شدن مواد مذاب","از ته‌نشین شدن شن در رودخانه","از پوسیدن برگ درختان","از فشرده شدن خاک کشاورزی"],correct:[0],why:["سرد شدن و سخت شدن مواد مذاب موجب تشکیل سنگ آذرین می‌شود.","این فرایند مربوط به سنگ‌های رسوبی است.","پوسیدن برگ‌ها فرایند تشکیل سنگ آذرین نیست.","فشرده شدن خاک به‌تنهایی تشکیل سنگ آذرین را توضیح نمی‌دهد."]},
+ {type:"single",title:"سنگ‌های دگرگونی در اثر چه عواملی تغییر می‌کنند؟",opts:["باد و باران","گرما و فشار","نور خورشید و وزش باد","جریان آب رودخانه"],correct:[1],why:["باد و باران عامل اصلی دگرگونی سنگ‌ها نیستند.","گرما و فشار می‌توانند باعث تغییر سنگ‌ها و تشکیل سنگ دگرگونی شوند.","این عوامل به‌تنهایی عامل اصلی دگرگونی سنگ‌ها نیستند.","جریان آب بیشتر در جابه‌جایی و فرسایش مواد نقش دارد."]},
+ {type:"multi",title:"کدام موارد از کاربردهای سنگ‌ها در زندگی روزمره هستند؟ (همه پاسخ‌های درست را انتخاب کن.)",opts:["ساخت ساختمان و تولید سیمان و گچ","ساخت زیورآلات و انگشتر فیروزه","تهیه برخی مواد مورد استفاده در پزشکی","تولید نور خورشید"],correct:[0,1,2],why:["سنگ‌ها و مواد معدنی در ساختمان‌سازی و تولید مصالح کاربرد دارند.","برخی سنگ‌های ارزشمند برای ساخت زیورآلات استفاده می‌شوند.","برخی مواد معدنی در تهیه محصولات پزشکی کاربرد دارند.","سنگ‌ها نور خورشید را تولید نمی‌کنند."]},
+ {type:"tf",title:"سنگ‌ها منابعی بی‌ارزش هستند و نیازی به مراقبت از آن‌ها نداریم.",opts:["درست","نادرست"],correct:[1],why:["سنگ‌ها منابع ارزشمند زمین هستند و باید از آن‌ها مراقبت کنیم.","این عبارت نادرست است؛ سنگ‌ها منابع ارزشمند طبیعی‌اند."]},
+ {type:"single",title:"سنگ‌ها و مواد حاصل از آن‌ها چه نقشی در کشاورزی دارند؟",opts:["کمک به تشکیل خاک در طول زمان","تبدیل مستقیم سنگ به گیاه","تولید نور برای گیاهان","جلوگیری همیشگی از رشد گیاهان"],correct:[0],why:["مواد حاصل از خرد شدن و فرسایش سنگ‌ها در تشکیل خاک نقش دارند.","سنگ مستقیماً به گیاه تبدیل نمی‌شود.","سنگ‌ها نور تولید نمی‌کنند.","این گزینه نقش سنگ‌ها در تشکیل خاک را بیان نمی‌کند."]},
+ {type:"single",title:"کدام رفتار به حفظ محیط زیست و منابع طبیعی کمک می‌کند؟",opts:["رها کردن زباله در طبیعت","شکستن بی‌دلیل سنگ‌ها و تخریب طبیعت","جمع‌آوری زباله و پاکیزه نگه داشتن طبیعت","آلوده کردن رودخانه‌ها"],correct:[2],why:["رها کردن زباله باعث آلودگی محیط زیست می‌شود.","تخریب بی‌دلیل طبیعت به منابع طبیعی آسیب می‌زند.","این رفتار به حفظ محیط زیست کمک می‌کند.","آلودگی رودخانه‌ها به طبیعت آسیب می‌رساند."]}
+];
+
+const letters=["الف","ب","پ","ت"];
+const faNum=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const questionsEl=document.getElementById("questions");
+questions.forEach((q,i)=>{
+ const section=document.createElement("section"); section.className="q"; section.dataset.index=i;
+ const kind=q.type==="multi"?"چندپاسخی":q.type==="tf"?"درست / نادرست":"چهارگزینه‌ای";
+ const head=document.createElement("div");head.className="qhead";
+ head.innerHTML=`<div class="num">${faNum(i+1)}</div><div class="qtitle">${q.title} <span class="kind">(${kind})</span></div>`;
+ section.appendChild(head);
+ const opts=document.createElement("div");opts.className="options";
+ q.opts.forEach((label,j)=>{
+   const row=document.createElement("label");row.className="option";
+   const input=document.createElement("input");input.type=q.type==="multi"?"checkbox":"radio";input.name="q"+i;input.value=j;
+   input.addEventListener("change",updateProgress);
+   const text=document.createElement("span");text.textContent=(q.type==="tf"?"":letters[j]+") ")+label;
+   row.append(input,text);opts.appendChild(row);
+ });
+ section.appendChild(opts);
+ const fb=document.createElement("div");fb.className="feedback";fb.id="fb"+i;section.appendChild(fb);
+ questionsEl.appendChild(section);
+});
+function updateProgress(){
+ let answered=0;
+ questions.forEach((q,i)=>{if(document.querySelectorAll(`input[name="q${i}"]:checked`).length)answered++;});
+ document.getElementById("progressText").textContent=faNum(answered)+" از ۱۰ سؤال";
+ document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+}
+// پس از انتشار Google Apps Script، نشانی Web App را در خط زیر قرار دهید.
+const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxEvSd9tp3ItyXzD1aVztWsx-Gc1Vp6sGnwnWtJDiIchC3ReeiGcMu2TDsTRVqbOJA/exec";
+document.getElementById("quizForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!document.getElementById("studentName").value.trim()){alert("لطفاً نام و نام خانوادگی خود را وارد کنید.");document.getElementById("studentName").focus();return;}
+ const submitBtn=document.getElementById("submitBtn");
+ submitBtn.disabled=true;
+ let correctCount=0, unanswered=0;
+ const answers=[];
+ questions.forEach((q,i)=>{
+  const selected=[...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(x=>Number(x.value)).sort((a,b)=>a-b);
+  if(!selected.length)unanswered++;
+  const correctSorted=q.correct.slice().sort((a,b)=>a-b);
+  const isCorrect=selected.length===correctSorted.length && selected.every((v,k)=>v===correctSorted[k]);
+  if(isCorrect)correctCount++;
+  answers.push({
+    question:i+1,
+    title:q.title,
+    selected:selected.map(v=>q.opts[v]),
+    correct:q.correct.map(v=>q.opts[v]),
+    isCorrect
+  });
+  const fb=document.getElementById("fb"+i);fb.className="feedback show "+(isCorrect?"correct":"wrong");
+  if(isCorrect){fb.textContent="✓ پاسخ شما درست است. "+q.why[q.correct[0]];}
+  else if(!selected.length){fb.textContent="○ پاسخی ثبت نشده است. پاسخ صحیح: "+q.correct.map(v=>q.opts[v]).join("، ")+". "+q.why[q.correct[0]];}
+  else {fb.textContent="✗ پاسخ صحیح: "+q.correct.map(v=>q.opts[v]).join("، ")+". "+q.correct.map(v=>q.why[v]).join(" ");}
+ });
+ const score=correctCount*2;
+ const name=document.getElementById("studentName").value.trim();
+ const cls=document.getElementById("className").value.trim();
+ document.getElementById("score").textContent=faNum(score)+" از ۲۰";
+ document.getElementById("resultTitle").textContent=score>=18?"آفرین! عالی بود":score>=14?"خوب است؛ کمی بیشتر تمرین کن":score>=10?"تلاش خوبی بود؛ مرور درس کمک می‌کند":"نیاز به مرور دوباره درس داری";
+ document.getElementById("resultInfo").textContent=(name||"دانش‌آموز")+(cls?" | کلاس "+cls:"")+" — پاسخ درست: "+faNum(correctCount)+" از ۱۰ | بی‌پاسخ: "+faNum(unanswered);
+ document.getElementById("resultBadge").textContent=score>=14?"نتیجه قابل قبول":"برای پیشرفت بیشتر، پاسخ‌ها را مرور کن";
+ document.getElementById("result").style.display="block";
+ document.querySelectorAll("#quizForm input").forEach(x=>x.disabled=true);
+ document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
+
+ const status=document.getElementById("sendStatus");
+ status.textContent="در حال ارسال پاسخنامه برای آموزگار…";
+ status.style.color="#0e7490";
+ const payload={
+   studentName:name,
+   className:cls,
+   score,
+   correctCount,
+   unanswered,
+   totalQuestions:questions.length,
+   answers,
+   submittedAt:new Date().toLocaleString("fa-IR")
+ };
+ try{
+   if(SUBMIT_ENDPOINT.includes("PASTE_GOOGLE_APPS_SCRIPT")) {
+     throw new Error("نشانی سرویس ایمیل هنوز تنظیم نشده است.");
+   }
+   // text/plain + no-cors از درخواست پیش‌پرواز مرورگر جلوگیری می‌کند.
+   // پاسخ سرور در این حالت قابل خواندن نیست؛ Apps Script ایمیل را ارسال می‌کند.
+   await fetch(SUBMIT_ENDPOINT,{
+     method:"POST",
+     mode:"no-cors",
+     headers:{"Content-Type":"text/plain;charset=utf-8"},
+     body:JSON.stringify(payload)
+   });
+   status.textContent="✓ درخواست ارسال پاسخنامه ثبت شد. آموزگار نتیجه را از طریق ایمیل دریافت می‌کند.";
+   status.style.color="#16834a";
+ }catch(err){
+   status.textContent="ارسال پاسخنامه انجام نشد. لطفاً اتصال اینترنت را بررسی کنید و با آموزگار تماس بگیرید.";
+   status.style.color="#c0392b";
+   submitBtn.disabled=false;
+ }
+});
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ document.getElementById("quizForm").reset();
+ document.querySelectorAll("input").forEach(x=>x.disabled=false);
+ document.querySelectorAll(".feedback").forEach(x=>{x.className="feedback";x.textContent="";});
+ document.getElementById("submitBtn").disabled=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("sendStatus").textContent="";
+ updateProgress();window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
