@@ -1,1 +1,61 @@
+const TEACHER_EMAIL = 'heiratisaleh.h@gmail.com';
 
+function doPost(e) {
+  try {
+    const raw = e && e.postData && e.postData.contents ? e.postData.contents : '';
+    if (!raw || raw.length > 50000) throw new Error('درخواست نامعتبر است.');
+    const data = JSON.parse(raw);
+
+    const name = clean(data.studentName, 100);
+    const className = clean(data.className || 'ثبت نشده', 60);
+    if (!name) throw new Error('نام دانش‌آموز وارد نشده است.');
+    if (!Array.isArray(data.answers) || data.answers.length !== 10) {
+      throw new Error('پاسخنامه کامل یا معتبر نیست.');
+    }
+
+    const score = Math.max(0, Math.min(20, Number(data.score) || 0));
+    const correctCount = Math.max(0, Math.min(10, Number(data.correctCount) || 0));
+    const unanswered = Math.max(0, Math.min(10, Number(data.unanswered) || 0));
+    const submittedAt = clean(data.submittedAt || new Date().toLocaleString('fa-IR'), 80);
+
+    const rows = data.answers.map((a, i) => {
+      const selected = Array.isArray(a.selected) && a.selected.length ? a.selected.map(x => clean(x, 180)).join('، ') : 'بی‌پاسخ';
+      const correct = Array.isArray(a.correct) ? a.correct.map(x => clean(x, 180)).join('، ') : '—';
+      return `<tr><td>${i + 1}</td><td>${escapeHtml(clean(a.title, 400))}</td><td>${escapeHtml(selected)}</td><td>${escapeHtml(correct)}</td><td>${a.isCorrect ? 'درست' : 'نادرست'}</td></tr>`;
+    }).join('');
+
+    const html = `
+      <div dir="rtl" style="font-family:Tahoma,Arial;line-height:2;color:#183247">
+        <h2>نتیجه آزمون علوم چهارم ـ درس سنگ‌ها</h2>
+        <p><b>نام دانش‌آموز:</b> ${escapeHtml(name)}<br>
+        <b>کلاس:</b> ${escapeHtml(className)}<br>
+        <b>زمان ثبت:</b> ${escapeHtml(submittedAt)}</p>
+        <h3>نمره: ${score} از ۲۰</h3>
+        <p>پاسخ صحیح: ${correctCount} از ۱۰ | بی‌پاسخ: ${unanswered}</p>
+        <table dir="rtl" border="1" cellpadding="7" cellspacing="0" style="border-collapse:collapse;width:100%">
+          <thead><tr><th>شماره</th><th>سؤال</th><th>پاسخ دانش‌آموز</th><th>پاسخ صحیح</th><th>وضعیت</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+
+    MailApp.sendEmail({
+      to: TEACHER_EMAIL,
+      subject: `نتیجه آزمون سنگ‌ها | ${name} | نمره ${score} از ۲۰`,
+      htmlBody: html,
+      body: `نتیجه آزمون ${name}: ${score} از ۲۰. کلاس: ${className}.`
+    });
+
+    return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    console.error(err);
+    return ContentService.createTextOutput(JSON.stringify({ok:false,error:String(err.message || err)})).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function clean(value, maxLength) {
+  return String(value == null ? '' : value).replace(/[<>]/g, '').trim().slice(0, maxLength);
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
